@@ -1399,7 +1399,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
     @Override
     public String getSubProcPath(Node node) {
         // 递归查询上级节点，获取所有节点类型为NODE_TYPE_BRANCH和NODE_TYPE_SUB_PROC的节点。
-        List<Node> parentNodeList = createParentNodeQuery().setNodeId(node.getNodeId()).setRecursive(true).setIncludeSelf(true).setNodeTypeList(Arrays.asList(FfService.NODE_TYPE_SUB_PROC, FfService.NODE_TYPE_BRANCH)).setDataScope(FfService.DATA_SCOPE_PROC_DEF).queryForObjectList();
+        List<Node> parentNodeList = createParentNodeQuery().setNodeId(node.getNodeId()).setRecursive(true).setIncludeSelf(true).setNodeTypeList(Arrays.asList(FfService.NODE_TYPE_SUB_PROC, FfService.NODE_TYPE_ISOLATE_SUB_PROC, FfService.NODE_TYPE_BRANCH)).setDataScope(FfService.DATA_SCOPE_PROC_DEF).queryForObjectList();
         List<String> subProcPathList = new ArrayList<>();
         for (Node parentNode : parentNodeList) {
             if (parentNode.getNodeType().equals(FfService.NODE_TYPE_SUB_PROC)) {
