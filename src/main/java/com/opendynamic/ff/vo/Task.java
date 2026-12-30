@@ -1,7 +1,6 @@
 package com.opendynamic.ff.vo;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 import java.util.Objects;
@@ -96,7 +95,7 @@ public class Task implements Serializable {
         this.dueDate = (Date) data.get("DUE_DATE_");
         this.claim = (String) data.get("CLAIM_");
         this.forwardable = (String) data.get("FORWARDABLE_");
-        this.priority = (data.get("PRIORITY_") != null) ? (((BigDecimal) data.get("PRIORITY_")).intValue()) : null;
+        this.priority = (data.get("PRIORITY_") != null) ? (((Number) data.get("PRIORITY_")).intValue()) : null;
         this.forwardStatus = (String) data.get("FORWARD_STATUS_");
         this.taskEndUser = (String) data.get("TASK_END_USER_");
         this.taskEndUserName = (String) data.get("TASK_END_USER_NAME_");
@@ -149,7 +148,7 @@ public class Task implements Serializable {
         this.procDefCode = (String) data.get("PROC_DEF_CODE_");
         this.procDefName = (String) data.get("PROC_DEF_NAME_");
         this.procDefCat = (String) data.get("PROC_DEF_CAT_");
-        this.version = (data.get("VERSION_") != null) ? (((BigDecimal) data.get("VERSION_")).intValue()) : null;
+        this.version = (data.get("VERSION_") != null) ? (((Number) data.get("VERSION_")).intValue()) : null;
         this.procDefStatus = (String) data.get("PROC_DEF_STATUS_");
     }
 

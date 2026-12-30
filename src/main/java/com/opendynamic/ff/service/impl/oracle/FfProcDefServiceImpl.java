@@ -1,7 +1,6 @@
 package com.opendynamic.ff.service.impl.oracle;
 
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
@@ -139,7 +138,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_1_ = :EXT_ATTR_1_";
             paramMap.put("EXT_ATTR_1_", EXT_ATTR_1_);
         }
-        if (EXT_ATTR_1_ != null && !EXT_ATTR_1_LIST.isEmpty()) {
+        if (EXT_ATTR_1_LIST != null && !EXT_ATTR_1_LIST.isEmpty()) {
             sql += " and EXT_ATTR_1_ in (:EXT_ATTR_1_LIST)";
             paramMap.put("EXT_ATTR_1_LIST", EXT_ATTR_1_LIST);
         }
@@ -147,7 +146,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_2_ = :EXT_ATTR_2_";
             paramMap.put("EXT_ATTR_2_", EXT_ATTR_2_);
         }
-        if (EXT_ATTR_2_ != null && !EXT_ATTR_2_LIST.isEmpty()) {
+        if (EXT_ATTR_2_LIST != null && !EXT_ATTR_2_LIST.isEmpty()) {
             sql += " and EXT_ATTR_2_ in (:EXT_ATTR_2_LIST)";
             paramMap.put("EXT_ATTR_2_LIST", EXT_ATTR_2_LIST);
         }
@@ -155,7 +154,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_3_ = :EXT_ATTR_3_";
             paramMap.put("EXT_ATTR_3_", EXT_ATTR_3_);
         }
-        if (EXT_ATTR_3_ != null && !EXT_ATTR_3_LIST.isEmpty()) {
+        if (EXT_ATTR_3_LIST != null && !EXT_ATTR_3_LIST.isEmpty()) {
             sql += " and EXT_ATTR_3_ in (:EXT_ATTR_3_LIST)";
             paramMap.put("EXT_ATTR_3_LIST", EXT_ATTR_3_LIST);
         }
@@ -163,7 +162,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_4_ = :EXT_ATTR_4_";
             paramMap.put("EXT_ATTR_4_", EXT_ATTR_4_);
         }
-        if (EXT_ATTR_4_ != null && !EXT_ATTR_4_LIST.isEmpty()) {
+        if (EXT_ATTR_4_LIST != null && !EXT_ATTR_4_LIST.isEmpty()) {
             sql += " and EXT_ATTR_4_ in (:EXT_ATTR_4_LIST)";
             paramMap.put("EXT_ATTR_4_LIST", EXT_ATTR_4_LIST);
         }
@@ -171,7 +170,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_5_ = :EXT_ATTR_5_";
             paramMap.put("EXT_ATTR_5_", EXT_ATTR_5_);
         }
-        if (EXT_ATTR_5_ != null && !EXT_ATTR_5_LIST.isEmpty()) {
+        if (EXT_ATTR_5_LIST != null && !EXT_ATTR_5_LIST.isEmpty()) {
             sql += " and EXT_ATTR_5_ in (:EXT_ATTR_5_LIST)";
             paramMap.put("EXT_ATTR_5_LIST", EXT_ATTR_5_LIST);
         }
@@ -179,7 +178,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_6_ = :EXT_ATTR_6_";
             paramMap.put("EXT_ATTR_6_", EXT_ATTR_6_);
         }
-        if (EXT_ATTR_6_ != null && !EXT_ATTR_6_LIST.isEmpty()) {
+        if (EXT_ATTR_6_LIST != null && !EXT_ATTR_6_LIST.isEmpty()) {
             sql += " and EXT_ATTR_6_ in (:EXT_ATTR_6_LIST)";
             paramMap.put("EXT_ATTR_6_LIST", EXT_ATTR_6_LIST);
         }
@@ -187,7 +186,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_7_ = :EXT_ATTR_7_";
             paramMap.put("EXT_ATTR_7_", EXT_ATTR_7_);
         }
-        if (EXT_ATTR_7_ != null && !EXT_ATTR_7_LIST.isEmpty()) {
+        if (EXT_ATTR_7_LIST != null && !EXT_ATTR_7_LIST.isEmpty()) {
             sql += " and EXT_ATTR_7_ in (:EXT_ATTR_7_LIST)";
             paramMap.put("EXT_ATTR_7_LIST", EXT_ATTR_7_LIST);
         }
@@ -195,7 +194,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
             sql += " and EXT_ATTR_8_ = :EXT_ATTR_8_";
             paramMap.put("EXT_ATTR_8_", EXT_ATTR_8_);
         }
-        if (EXT_ATTR_8_ != null && !EXT_ATTR_8_LIST.isEmpty()) {
+        if (EXT_ATTR_8_LIST != null && !EXT_ATTR_8_LIST.isEmpty()) {
             sql += " and EXT_ATTR_8_ in (:EXT_ATTR_8_LIST)";
             paramMap.put("EXT_ATTR_8_LIST", EXT_ATTR_8_LIST);
         }
@@ -253,7 +252,7 @@ public class FfProcDefServiceImpl implements FfProcDefService {// REFINED
         int VERSION_ = 1;
         Map<String, Object> procDef = loadProcDefByCode(PROC_DEF_CODE_);
         if (procDef != null) {
-            VERSION_ = ((BigDecimal) procDef.get("VERSION_")).intValue() + 1;
+            VERSION_ = ((Number) procDef.get("VERSION_")).intValue() + 1;
         }
 
         String sql = "insert into FF_PROC_DEF (PROC_DEF_ID_, PROC_DEF_CODE_, PROC_DEF_NAME_, PROC_DEF_CAT_, PROC_DEF_MODEL_, PROC_DEF_DIAGRAM_FILE_, PROC_DEF_DIAGRAM_FILE_NAME_, PROC_DEF_DIAGRAM_FILE_LENGTH_, PROC_DEF_DIAGRAM_WIDTH_, PROC_DEF_DIAGRAM_HEIGHT_, MEMO_, EXT_ATTR_1_, EXT_ATTR_2_, EXT_ATTR_3_, EXT_ATTR_4_, EXT_ATTR_5_, EXT_ATTR_6_, EXT_ATTR_7_, EXT_ATTR_8_, VERSION_, PROC_DEF_STATUS_, CREATION_DATE_, UPDATE_DATE_, OPERATOR_ID_, OPERATOR_NAME_) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";

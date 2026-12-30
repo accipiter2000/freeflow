@@ -1338,7 +1338,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
         }
 
         Node node = loadNode(nodeId);
-        List<Task> taskList = createTaskQuery().setNodeId(nodeId).setNodeStatus(FfService.NODE_STATUS_ACTIVE).queryForObjectList();
+        List<Task> taskList = createTaskQuery().setNodeId(nodeId).setTaskStatus(FfService.TASK_STATUS_ACTIVE).queryForObjectList();
         for (Task task : taskList) {
             Date COMPLETE_DATE_ = new Date();
             ffTaskService.updateTaskStatus(task.getTaskId(), executor.getUserId(), executor.getUserName(), COMPLETE_DATE_, FfService.TASK_STATUS_TERMINATE);
@@ -1570,7 +1570,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
             return ffResult;
         }
         else {
-            throw new RuntimeException("errrors.unauthorizedOperator");
+            throw new RuntimeException("errors.unauthorizedOperator");
         }
     }
 
@@ -1654,7 +1654,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
             return ffResult;
         }
         else {
-            throw new RuntimeException("errrors.unauthorizedOperator");
+            throw new RuntimeException("errors.unauthorizedOperator");
         }
     }
 
@@ -1775,7 +1775,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
 
         Task task = loadTask(taskId);
         if (!FfService.BOOLEAN_TRUE.equals(task.getClaim())) {// 认领状态不为true不能认领
-            throw new RuntimeException("notClaimable");
+            throw new RuntimeException("errors.notClaimable");
         }
         if (!task.getTaskStatus().equals(FfService.TASK_STATUS_ACTIVE)) {// 任务状态不为待办中不能认领
             throw new RuntimeException("errors.taskHasBeenExecuted");
@@ -1868,7 +1868,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
             return ffResult;
         }
         else {
-            throw new RuntimeException("errrors.unauthorizedOperator");
+            throw new RuntimeException("errors.unauthorizedOperator");
         }
     }
 
@@ -1935,7 +1935,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
             return ffResult;
         }
         else {
-            throw new RuntimeException("errrors.unauthorizedOperator");
+            throw new RuntimeException("errors.unauthorizedOperator");
         }
     }
 
@@ -2010,7 +2010,7 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
             return ffResult;
         }
         else {
-            throw new RuntimeException("errrors.unauthorizedOperator");
+            throw new RuntimeException("errors.unauthorizedOperator");
         }
     }
 

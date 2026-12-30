@@ -1,7 +1,6 @@
 package com.opendynamic.ff.vo;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 
@@ -49,7 +48,7 @@ public class TaskOp implements Serializable {
         this.taskOpId = (String) data.get("TASK_OP_ID_");
         this.operationId = (String) data.get("OPERATION_ID_");
         this.operationType = (String) data.get("OPERATION_TYPE_");
-        this.operationOrder = (data.get("OPERATION_ORDER_") != null) ? (((BigDecimal) data.get("OPERATION_ORDER_")).intValue()) : null;
+        this.operationOrder = (data.get("OPERATION_ORDER_") != null) ? (((Number) data.get("OPERATION_ORDER_")).intValue()) : null;
         this.operationDate = (Date) data.get("OPERATION_DATE_");
         this.operationStatus = (String) data.get("OPERATION_STATUS_");
         this.taskId = (String) data.get("TASK_ID_");
@@ -62,7 +61,7 @@ public class TaskOp implements Serializable {
         this.dueDate = (Date) data.get("DUE_DATE_");
         this.claim = (String) data.get("CLAIM_");
         this.forwardable = (String) data.get("FORWARDABLE_");
-        this.priority = (data.get("OPERATION_ORDER_") != null) ? (((BigDecimal) data.get("PRIORITY_")).intValue()) : null;
+        this.priority = (data.get("OPERATION_ORDER_") != null) ? (((Number) data.get("PRIORITY_")).intValue()) : null;
         this.forwardStatus = (String) data.get("FORWARD_STATUS_");
         this.taskEndUser = (String) data.get("TASK_END_USER_");
         this.taskEndUserName = (String) data.get("TASK_END_USER_NAME_");

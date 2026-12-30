@@ -289,7 +289,7 @@ public class StageNodeHandler implements NodeHandler {
             if (StringUtils.isNotEmpty(node.getLastCompleteNodeIds())) {
                 lastCompleteNodeIdList.addAll(Arrays.asList(node.getLastCompleteNodeIds().split(",")));
             }
-            lastCompleteNodeIdList.remove(Arrays.asList(previousNodeIds.split(",")));
+            lastCompleteNodeIdList.removeAll(Arrays.asList(previousNodeIds.split(",")));
             ffNodeService.updateNodeLastCompleteNodeIds(node.getNodeId(), StringUtils.join(lastCompleteNodeIdList, ","));
         }
 

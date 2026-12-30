@@ -5,6 +5,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -113,23 +115,23 @@ public class FfAdjustProcDefServiceImpl implements FfAdjustProcDefService {
             return new ArrayList<>();
         }
 
-        StringBuilder sql = new StringBuilder(ADJUST_PROC_DEF_ID_LIST.size() * 50 + 200);
-        Map<String, Object> paramMap = new HashMap<>();
-
-        sql.append("select * from FFV_ADJUST_PROC_DEF where ADJUST_PROC_DEF_ID_ in (:ADJUST_PROC_DEF_ID_LIST)");
-        paramMap.put("ADJUST_PROC_DEF_ID_LIST", ADJUST_PROC_DEF_ID_LIST);
-        sql.append(" order by FIELD(ADJUST_PROC_DEF_ID_,");// 按主键列表顺序排序
+        List<Map<String, Object>> result = ffNamedParameterJdbcTemplate.queryForList("select * from FFV_ADJUST_PROC_DEF where ADJUST_PROC_DEF_ID_ in (:ADJUST_PROC_DEF_ID_LIST)", Collections.singletonMap("ADJUST_PROC_DEF_ID_LIST", ADJUST_PROC_DEF_ID_LIST));
+        final Map<String, Integer> order = new HashMap<>();
         for (int i = 0; i < ADJUST_PROC_DEF_ID_LIST.size(); i++) {
-            sql.append(" '").append(ADJUST_PROC_DEF_ID_LIST.get(i)).append("'");
-            if (i < ADJUST_PROC_DEF_ID_LIST.size() - 1) {
-                sql.append(",");
-            }
-            else {
-                sql.append(")");
-            }
+            order.putIfAbsent(ADJUST_PROC_DEF_ID_LIST.get(i), i);
         }
+        Collections.sort(result, new Comparator<Map<String, Object>>() {
+            @Override
+            public int compare(Map<String, Object> r1, Map<String, Object> r2) {
+                String id1 = String.valueOf(r1.get("ADJUST_PROC_DEF_ID_"));
+                String id2 = String.valueOf(r2.get("ADJUST_PROC_DEF_ID_"));
+                int o1 = order.getOrDefault(id1, Integer.MAX_VALUE);
+                int o2 = order.getOrDefault(id2, Integer.MAX_VALUE);
+                return Integer.compare(o1, o2);
+            }
+        });
 
-        return ffNamedParameterJdbcTemplate.queryForList(sql.toString(), paramMap);
+        return result;
     }
 
     @Override

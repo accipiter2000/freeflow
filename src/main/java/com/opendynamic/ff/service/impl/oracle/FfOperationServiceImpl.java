@@ -1,6 +1,5 @@
 package com.opendynamic.ff.service.impl.oracle;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -487,16 +486,16 @@ public class FfOperationServiceImpl implements FfOperationService {
         // 将操作按顺序排列。
         Map<Integer, Map<String, Object>> allOpMap = new HashMap<>();
         for (Map<String, Object> op : procOpList) {
-            allOpMap.put(((BigDecimal) op.get("OPERATION_ORDER_")).intValue(), op);
+            allOpMap.put(((Number) op.get("OPERATION_ORDER_")).intValue(), op);
         }
         for (Map<String, Object> op : nodeOpList) {
-            allOpMap.put(((BigDecimal) op.get("OPERATION_ORDER_")).intValue(), op);
+            allOpMap.put(((Number) op.get("OPERATION_ORDER_")).intValue(), op);
         }
         for (Map<String, Object> op : taskOpList) {
-            allOpMap.put(((BigDecimal) op.get("OPERATION_ORDER_")).intValue(), op);
+            allOpMap.put(((Number) op.get("OPERATION_ORDER_")).intValue(), op);
         }
         for (Map<String, Object> op : nodeVarOpList) {
-            allOpMap.put(((BigDecimal) op.get("OPERATION_ORDER_")).intValue(), op);
+            allOpMap.put(((Number) op.get("OPERATION_ORDER_")).intValue(), op);
         }
 
         // 按顺序依次取消操作。
@@ -504,7 +503,7 @@ public class FfOperationServiceImpl implements FfOperationService {
         for (int i = allOpMap.size() - 1; i >= 0; i--) {
             op = allOpMap.get(i);
             if (op == null) {
-                throw new RuntimeException("errors.discontinuous‌OperationOrder‌");
+                throw new RuntimeException("errors.discontinuousOperationOrder");
             }
 
             if (op.containsKey("PROC_OP_ID_")) {

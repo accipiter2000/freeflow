@@ -6,6 +6,8 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -144,16 +146,13 @@ public class FfNodeVarServiceImpl implements FfNodeVarService {
         }
 
         if (recursive != null && recursive.equals(true)) {
-            sql += " order by FIELD(NODE_ID_,";// 按主键列表顺序排序
+            sql += " order by FIELD(NODE_ID_";
             for (int i = 0; i < NODE_ID_LIST.size(); i++) {
-                sql = sql + " '" + NODE_ID_LIST.get(i) + "'";
-                if (i < NODE_ID_LIST.size() - 1) {
-                    sql += ",";
-                }
-                else {
-                    sql += ")";
-                }
+                String key = "ORDER_" + i;
+                sql = sql + ", :" + key;
+                paramMap.put(key, NODE_ID_LIST.get(i));
             }
+            sql += (")");
         }
 
         return new OdSqlCriteria(sql, paramMap);
@@ -165,23 +164,23 @@ public class FfNodeVarServiceImpl implements FfNodeVarService {
             return new ArrayList<>();
         }
 
-        StringBuilder sql = new StringBuilder(NODE_VAR_ID_LIST.size() * 50 + 200);
-        Map<String, Object> paramMap = new HashMap<>();
-
-        sql.append("select * from FFV_NODE_VAR where NODE_VAR_ID_ in (:NODE_VAR_ID_LIST)");
-        paramMap.put("NODE_VAR_ID_LIST", NODE_VAR_ID_LIST);
-        sql.append(" order by FIELD(NODE_VAR_ID_,");// 按主键列表顺序排序
+        List<Map<String, Object>> result = ffNamedParameterJdbcTemplate.queryForList("select * from FFV_NODE_VAR where NODE_VAR_ID_ in (:NODE_VAR_ID_LIST)", Collections.singletonMap("NODE_VAR_ID_LIST", NODE_VAR_ID_LIST));
+        final Map<String, Integer> order = new HashMap<>();
         for (int i = 0; i < NODE_VAR_ID_LIST.size(); i++) {
-            sql.append(" '").append(NODE_VAR_ID_LIST.get(i)).append("'");
-            if (i < NODE_VAR_ID_LIST.size() - 1) {
-                sql.append(",");
-            }
-            else {
-                sql.append(")");
-            }
+            order.putIfAbsent(NODE_VAR_ID_LIST.get(i), i);
         }
+        Collections.sort(result, new Comparator<Map<String, Object>>() {
+            @Override
+            public int compare(Map<String, Object> r1, Map<String, Object> r2) {
+                String id1 = String.valueOf(r1.get("NODE_VAR_ID_"));
+                String id2 = String.valueOf(r2.get("NODE_VAR_ID_"));
+                int o1 = order.getOrDefault(id1, Integer.MAX_VALUE);
+                int o2 = order.getOrDefault(id2, Integer.MAX_VALUE);
+                return Integer.compare(o1, o2);
+            }
+        });
 
-        return ffNamedParameterJdbcTemplate.queryForList(sql.toString(), paramMap);
+        return result;
     }
 
     @Override

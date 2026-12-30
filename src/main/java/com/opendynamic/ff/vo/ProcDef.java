@@ -1,7 +1,6 @@
 package com.opendynamic.ff.vo;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -91,7 +90,7 @@ public class ProcDef implements Serializable {
         this.procDefModel = (String) data.get("PROC_DEF_MODEL_");
         this.procDefDiagramFile = (byte[]) data.get("PROC_DEF_DIAGRAM_FILE_");
         this.procDefDiagramFileName = (String) data.get("PROC_DEF_DIAGRAM_FILE_NAME_");
-        this.procDefDiagramFileLength = ((BigDecimal) data.get("PROC_DEF_DIAGRAM_FILE_LENGTH_")).intValue();
+        this.procDefDiagramFileLength = ((Number) data.get("PROC_DEF_DIAGRAM_FILE_LENGTH_")).intValue();
         this.procDefDiagramWidth = procDef.getProcDefDiagramWidth();
         this.procDefDiagramHeight = procDef.getProcDefDiagramHeight();
         this.memo = procDef.getMemo();
@@ -103,7 +102,7 @@ public class ProcDef implements Serializable {
         this.extAttr6 = (String) data.get("EXT_ATTR_6_");
         this.extAttr7 = (String) data.get("EXT_ATTR_7_");
         this.extAttr8 = (String) data.get("EXT_ATTR_8_");
-        this.version = (data.get("VERSION_") != null) ? ((BigDecimal) data.get("VERSION_")).intValue() : 0;
+        this.version = (data.get("VERSION_") != null) ? ((Number) data.get("VERSION_")).intValue() : 0;
         this.procDefStatus = (data.get("PROC_DEF_STATUS_") != null) ? (String) data.get("PROC_DEF_STATUS_") : "1";
         this.creationDate = (Date) data.get("CREATION_DATE_");
         this.updateDate = (Date) data.get("UPDATE_DATE_");

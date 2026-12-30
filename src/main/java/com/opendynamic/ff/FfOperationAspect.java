@@ -19,6 +19,7 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -64,11 +65,19 @@ public class FfOperationAspect {
         if (operationRequiresNew) {
             MethodSignature signature = (MethodSignature) point.getSignature();
             Method method = signature.getMethod();
-            FfOperation annotation = method.getAnnotation(FfOperation.class);
+
+            // 兼容实现类方法 / 接口方法 / 代理方法：沿方法层级查找注解
+            FfOperation annotation = AnnotationUtils.findAnnotation(method, FfOperation.class);
+            if (annotation == null) {
+                throw new IllegalStateException("errors.ffOperationAnnotationNotFound: " + method);
+            }
 
             // JUEL解析
             SimpleContext simpleContext = new SimpleContext();
             String[] parameterNames = signature.getParameterNames();
+            if (parameterNames == null) {
+                throw new IllegalStateException("errors.parameterNamesUnavailable: " + method);
+            }
             for (int i = 0; i < parameterNames.length; i++) {
                 simpleContext.setVariable(parameterNames[i], ffExpressionFactory.createValueExpression(arguments[i], Object.class));
             }

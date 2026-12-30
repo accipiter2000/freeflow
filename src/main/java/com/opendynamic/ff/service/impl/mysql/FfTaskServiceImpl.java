@@ -1,6 +1,8 @@
 package com.opendynamic.ff.service.impl.mysql;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -501,7 +503,7 @@ public class FfTaskServiceImpl implements FfTaskService {
             paramMap.put("PROC_DEF_NAME_LIST", PROC_DEF_NAME_LIST);
         }
         if (PROC_DEF_CAT_ != null) {
-            sql += " and PROC_DEF_CAT_ like :PROC_DEF_CAT_ || '%'";
+            sql += " and PROC_DEF_CAT_ like concat(:PROC_DEF_CAT_,'%')";
             paramMap.put("PROC_DEF_CAT_", PROC_DEF_CAT_);
         }
         if (PROC_DEF_CAT_LIST != null && !PROC_DEF_CAT_LIST.isEmpty()) {
@@ -548,23 +550,23 @@ public class FfTaskServiceImpl implements FfTaskService {
             return new ArrayList<>();
         }
 
-        StringBuilder sql = new StringBuilder(TASK_ID_LIST.size() * 50 + 200);
-        Map<String, Object> paramMap = new HashMap<>();
-
-        sql.append("select * from FFV_TASK where TASK_ID_ in (:TASK_ID_LIST)");
-        paramMap.put("TASK_ID_LIST", TASK_ID_LIST);
-        sql.append(" order by FIELD(TASK_ID_,");// 按主键列表顺序排序
+        List<Map<String, Object>> result = ffNamedParameterJdbcTemplate.queryForList("select * from FFV_TASK where TASK_ID_ in (:TASK_ID_LIST)", Collections.singletonMap("TASK_ID_LIST", TASK_ID_LIST));
+        final Map<String, Integer> order = new HashMap<>();
         for (int i = 0; i < TASK_ID_LIST.size(); i++) {
-            sql.append(" '").append(TASK_ID_LIST.get(i)).append("'");
-            if (i < TASK_ID_LIST.size() - 1) {
-                sql.append(",");
-            }
-            else {
-                sql.append(")");
-            }
+            order.putIfAbsent(TASK_ID_LIST.get(i), i);
         }
+        Collections.sort(result, new Comparator<Map<String, Object>>() {
+            @Override
+            public int compare(Map<String, Object> r1, Map<String, Object> r2) {
+                String id1 = String.valueOf(r1.get("TASK_ID_"));
+                String id2 = String.valueOf(r2.get("TASK_ID_"));
+                int o1 = order.getOrDefault(id1, Integer.MAX_VALUE);
+                int o2 = order.getOrDefault(id2, Integer.MAX_VALUE);
+                return Integer.compare(o1, o2);
+            }
+        });
 
-        return ffNamedParameterJdbcTemplate.queryForList(sql.toString(), paramMap);
+        return result;
     }
 
     @Override

@@ -1,6 +1,8 @@
 package com.opendynamic.ff.service.impl.mysql;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -135,23 +137,23 @@ public class FfDelegateServiceImpl implements FfDelegateService {
             return new ArrayList<>();
         }
 
-        StringBuilder sql = new StringBuilder(DELEGATE_ID_LIST.size() * 50 + 200);
-        Map<String, Object> paramMap = new HashMap<>();
-
-        sql.append("select * from FFV_DELEGATE where DELEGATE_ID_ in (:DELEGATE_ID_LIST)");
-        paramMap.put("DELEGATE_ID_LIST", DELEGATE_ID_LIST);
-        sql.append(" order by FIELD(DELEGATE_ID_,");// 按主键列表顺序排序
+        List<Map<String, Object>> result = ffNamedParameterJdbcTemplate.queryForList("select * from FFV_DELEGATE where DELEGATE_ID_ in (:DELEGATE_ID_LIST)", Collections.singletonMap("DELEGATE_ID_LIST", DELEGATE_ID_LIST));
+        final Map<String, Integer> order = new HashMap<>();
         for (int i = 0; i < DELEGATE_ID_LIST.size(); i++) {
-            sql.append(" '").append(DELEGATE_ID_LIST.get(i)).append("'");
-            if (i < DELEGATE_ID_LIST.size() - 1) {
-                sql.append(",");
-            }
-            else {
-                sql.append(")");
-            }
+            order.putIfAbsent(DELEGATE_ID_LIST.get(i), i);
         }
+        Collections.sort(result, new Comparator<Map<String, Object>>() {
+            @Override
+            public int compare(Map<String, Object> r1, Map<String, Object> r2) {
+                String id1 = String.valueOf(r1.get("DELEGATE_ID_"));
+                String id2 = String.valueOf(r2.get("DELEGATE_ID_"));
+                int o1 = order.getOrDefault(id1, Integer.MAX_VALUE);
+                int o2 = order.getOrDefault(id2, Integer.MAX_VALUE);
+                return Integer.compare(o1, o2);
+            }
+        });
 
-        return ffNamedParameterJdbcTemplate.queryForList(sql.toString(), paramMap);
+        return result;
     }
 
     @Override

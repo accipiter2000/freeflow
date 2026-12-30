@@ -1,6 +1,8 @@
 package com.opendynamic.ff.service.impl.mysql;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -34,8 +36,8 @@ public class FfNodeServiceImpl implements FfNodeService {
         String sql = "select count(*) TOTAL, count(case when T.TASK_STATUS_ = '9' then 1 end) COMPLETE from FF_TASK T where T.NODE_ID_ = ? and T.TASK_STATUS_ in ('1', '9') and T.TASK_TYPE_ != 'FORWARD_TASK'";
         Map<String, Object> result = ffJdbcTemplate.queryForMap(sql, NODE_ID_);
         Map<String, Object> taskStatistic = new HashMap<>();
-        taskStatistic.put("TOTAL", ((Long) result.get("TOTAL")).doubleValue());
-        taskStatistic.put("COMPLETE", ((Long) result.get("COMPLETE")).doubleValue());
+        taskStatistic.put("TOTAL", ((Number) result.get("TOTAL")).doubleValue());
+        taskStatistic.put("COMPLETE", ((Number) result.get("COMPLETE")).doubleValue());
 
         return taskStatistic;
     }
@@ -45,8 +47,8 @@ public class FfNodeServiceImpl implements FfNodeService {
         String sql = "select count(*) TOTAL, count(case when N.NODE_STATUS_ = '9' then 1 end) COMPLETE from FF_NODE N where N.PARENT_NODE_ID_ = ? and N.NODE_STATUS_ in ('1', '9')";
         Map<String, Object> result = ffJdbcTemplate.queryForMap(sql, NODE_ID_);
         Map<String, Object> subProcStatistic = new HashMap<>();
-        subProcStatistic.put("TOTAL", ((Long) result.get("TOTAL")).doubleValue());
-        subProcStatistic.put("COMPLETE", ((Long) result.get("COMPLETE")).doubleValue());
+        subProcStatistic.put("TOTAL", ((Number) result.get("TOTAL")).doubleValue());
+        subProcStatistic.put("COMPLETE", ((Number) result.get("COMPLETE")).doubleValue());
 
         return subProcStatistic;
     }
@@ -386,7 +388,7 @@ public class FfNodeServiceImpl implements FfNodeService {
             paramMap.put("PROC_DEF_NAME_LIST", PROC_DEF_NAME_LIST);
         }
         if (PROC_DEF_CAT_ != null) {
-            sql += " and PROC_DEF_CAT_ like :PROC_DEF_CAT_ || '%'";
+            sql += " and PROC_DEF_CAT_ like concat(:PROC_DEF_CAT_,'%')";
             paramMap.put("PROC_DEF_CAT_", PROC_DEF_CAT_);
         }
         if (PROC_DEF_CAT_LIST != null && !PROC_DEF_CAT_LIST.isEmpty()) {
@@ -705,7 +707,7 @@ public class FfNodeServiceImpl implements FfNodeService {
             paramMap.put("PROC_DEF_NAME_LIST", PROC_DEF_NAME_LIST);
         }
         if (PROC_DEF_CAT_ != null) {
-            sql += " and PROC_DEF_CAT_ like :PROC_DEF_CAT_ || '%'";
+            sql += " and PROC_DEF_CAT_ like concat(:PROC_DEF_CAT_,'%')";
             paramMap.put("PROC_DEF_CAT_", PROC_DEF_CAT_);
         }
         if (PROC_DEF_CAT_LIST != null && !PROC_DEF_CAT_LIST.isEmpty()) {
@@ -1030,7 +1032,7 @@ public class FfNodeServiceImpl implements FfNodeService {
             paramMap.put("PROC_DEF_NAME_LIST", PROC_DEF_NAME_LIST);
         }
         if (PROC_DEF_CAT_ != null) {
-            sql += " and PROC_DEF_CAT_ like :PROC_DEF_CAT_ || '%'";
+            sql += " and PROC_DEF_CAT_ like concat(:PROC_DEF_CAT_,'%')";
             paramMap.put("PROC_DEF_CAT_", PROC_DEF_CAT_);
         }
         if (PROC_DEF_CAT_LIST != null && !PROC_DEF_CAT_LIST.isEmpty()) {
@@ -1083,23 +1085,23 @@ public class FfNodeServiceImpl implements FfNodeService {
             return new ArrayList<>();
         }
 
-        StringBuilder sql = new StringBuilder(NODE_ID_LIST.size() * 50 + 200);
-        Map<String, Object> paramMap = new HashMap<>();
-
-        sql.append("select * from FFV_NODE where NODE_ID_ in (:NODE_ID_LIST)");
-        paramMap.put("NODE_ID_LIST", NODE_ID_LIST);
-        sql.append(" order by FIELD(NODE_ID_,");// 按主键列表顺序排序
+        List<Map<String, Object>> result = ffNamedParameterJdbcTemplate.queryForList("select * from FFV_NODE where NODE_ID_ in (:NODE_ID_LIST)", Collections.singletonMap("NODE_ID_LIST", NODE_ID_LIST));
+        final Map<String, Integer> order = new HashMap<>();
         for (int i = 0; i < NODE_ID_LIST.size(); i++) {
-            sql.append(" '").append(NODE_ID_LIST.get(i)).append("'");
-            if (i < NODE_ID_LIST.size() - 1) {
-                sql.append(",");
-            }
-            else {
-                sql.append(")");
-            }
+            order.putIfAbsent(NODE_ID_LIST.get(i), i);
         }
+        Collections.sort(result, new Comparator<Map<String, Object>>() {
+            @Override
+            public int compare(Map<String, Object> r1, Map<String, Object> r2) {
+                String id1 = String.valueOf(r1.get("NODE_ID_"));
+                String id2 = String.valueOf(r2.get("NODE_ID_"));
+                int o1 = order.getOrDefault(id1, Integer.MAX_VALUE);
+                int o2 = order.getOrDefault(id2, Integer.MAX_VALUE);
+                return Integer.compare(o1, o2);
+            }
+        });
 
-        return ffNamedParameterJdbcTemplate.queryForList(sql.toString(), paramMap);
+        return result;
     }
 
     @Override

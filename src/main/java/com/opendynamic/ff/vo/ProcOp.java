@@ -1,7 +1,6 @@
 package com.opendynamic.ff.vo;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 
@@ -47,7 +46,7 @@ public class ProcOp implements Serializable {
         this.procOpId = (String) data.get("PROC_OP_ID_");
         this.operationId = (String) data.get("OPERATION_ID_");
         this.operationType = (String) data.get("OPERATION_TYPE_");
-        this.operationOrder = (data.get("OPERATION_ORDER_") != null) ? (((BigDecimal) data.get("OPERATION_ORDER_")).intValue()) : null;
+        this.operationOrder = (data.get("OPERATION_ORDER_") != null) ? (((Number) data.get("OPERATION_ORDER_")).intValue()) : null;
         this.operationDate = (Date) data.get("OPERATION_DATE_");
         this.operationStatus = (String) data.get("OPERATION_STATUS_");
         this.procId = (String) data.get("PROC_ID_");
