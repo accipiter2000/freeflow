@@ -465,6 +465,9 @@ public class FfOperationServiceImpl implements FfOperationService {
 
         // 操作状态为不能取消和已经取消时，抛异常。
         Map<String, Object> operation = loadOperation(operationId);
+        if (operation == null) {
+            throw new RuntimeException("errors.cannotFindOperation");
+        }
         if (operation.get("OPERATION_STATUS_").equals(FfService.OPERATION_STATUS_NOT_UNDOABLE)) {
             throw new RuntimeException("errors.cannotUndo");
         }

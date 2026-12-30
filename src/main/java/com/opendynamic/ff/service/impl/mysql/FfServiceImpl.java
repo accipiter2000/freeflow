@@ -1011,6 +1011,9 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
         Graphics2D g2d;
         try {
             image = ImageIO.read(new ByteArrayInputStream(procDef.getProcDefDiagramFile()));// 绘流程定义图
+            if (image == null) {
+                throw new RuntimeException("errors.emptyProcDefDiagramFile");
+            }
             g2d = image.createGraphics();
         }
         catch (IOException e) {
@@ -1396,6 +1399,9 @@ public class FfServiceImpl implements FfService, ApplicationContextAware, SmartI
         List<String> subProcPathList = new ArrayList<>();
         for (Node parentNode : parentNodeList) {
             if (parentNode.getNodeType().equals(FfService.NODE_TYPE_SUB_PROC)) {
+                subProcPathList.add(0, parentNode.getNodeCode());
+            }
+            if (parentNode.getNodeType().equals(FfService.NODE_TYPE_ISOLATE_SUB_PROC)) {
                 subProcPathList.add(0, parentNode.getNodeCode());
             }
             if (parentNode.getNodeType().equals(FfService.NODE_TYPE_BRANCH)) {

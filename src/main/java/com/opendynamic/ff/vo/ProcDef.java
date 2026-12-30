@@ -90,7 +90,7 @@ public class ProcDef implements Serializable {
         this.procDefModel = (String) data.get("PROC_DEF_MODEL_");
         this.procDefDiagramFile = (byte[]) data.get("PROC_DEF_DIAGRAM_FILE_");
         this.procDefDiagramFileName = (String) data.get("PROC_DEF_DIAGRAM_FILE_NAME_");
-        this.procDefDiagramFileLength = ((Number) data.get("PROC_DEF_DIAGRAM_FILE_LENGTH_")).intValue();
+        this.procDefDiagramFileLength = (data.get("PROC_DEF_DIAGRAM_FILE_LENGTH_") != null) ? ((Number) data.get("PROC_DEF_DIAGRAM_FILE_LENGTH_")).intValue() : 0;
         this.procDefDiagramWidth = procDef.getProcDefDiagramWidth();
         this.procDefDiagramHeight = procDef.getProcDefDiagramHeight();
         this.memo = procDef.getMemo();

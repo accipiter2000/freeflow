@@ -61,7 +61,7 @@ public class TaskOp implements Serializable {
         this.dueDate = (Date) data.get("DUE_DATE_");
         this.claim = (String) data.get("CLAIM_");
         this.forwardable = (String) data.get("FORWARDABLE_");
-        this.priority = (data.get("OPERATION_ORDER_") != null) ? (((Number) data.get("PRIORITY_")).intValue()) : null;
+        this.priority = (data.get("PRIORITY_") != null) ? (((Number) data.get("PRIORITY_")).intValue()) : null;
         this.forwardStatus = (String) data.get("FORWARD_STATUS_");
         this.taskEndUser = (String) data.get("TASK_END_USER_");
         this.taskEndUserName = (String) data.get("TASK_END_USER_NAME_");
